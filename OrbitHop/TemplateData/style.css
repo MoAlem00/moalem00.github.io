@@ -1,0 +1,6 @@
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: #05040d }
+#unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #05040d; outline: none; touch-action: none }
+#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+#unity-logo { width: 154px; height: 130px; background: url('unity-logo-dark.png') no-repeat center }
+#unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('progress-bar-empty-dark.png') no-repeat center }
+#unity-progress-bar-full { width: 0%; height: 18px; margin-top: 10px; background: url('progress-bar-full-dark.png') no-repeat center }

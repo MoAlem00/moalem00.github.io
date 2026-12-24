@@ -103,9 +103,9 @@
           height: 240
         },
         {
-          label: 'Coming Soon',
-          url: null,    // no URL means not playable yet
-          info: 'Working on my next game!',
+          label: 'Orbit Hop',
+          url: 'OrbitHop/index.html',
+          info: 'Hop between orbits, grab crystals and dodge meteors.',
           x: 1000,
           y: 70,
           width: 150,
@@ -404,6 +404,11 @@
           cursor: pointer;
           z-index: 1001;
         `;
+        // Orbit Hop shows its hearts top-left, so the button moves to the bottom
+        if (url.startsWith('OrbitHop/')) {
+          backBtn.style.top = 'auto';
+          backBtn.style.bottom = '20px';
+        }
         backBtn.onclick = function() {
           document.body.removeChild(overlay);
           gameOverlayVisible = false;

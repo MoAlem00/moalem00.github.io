@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Orbit Hop</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="unity-loading-bar">
+      <div id="unity-logo"></div>
+      <div id="unity-progress-bar-empty">
+        <div id="unity-progress-bar-full"></div>
+      </div>
+    </div>
+    <script src="Build/OrbitHop.loader.js"></script>
+    <script>
+      // The build files are uncompressed on purpose: GitHub Pages does not send
+      // the "Content-Encoding: br" header that Unity's .br files need.
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBar = document.querySelector("#unity-progress-bar-full");
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/OrbitHop.data",
+        frameworkUrl: "Build/OrbitHop.framework.js",
+        codeUrl: "Build/OrbitHop.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "MoAlem Games",
+        productName: "Orbit Hop",
+        productVersion: "1.0",
+      }, function (progress) {
+        progressBar.style.width = 100 * progress + "%";
+      }).then(function () {
+        loadingBar.style.display = "none";
+      }).catch(function (message) {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>
